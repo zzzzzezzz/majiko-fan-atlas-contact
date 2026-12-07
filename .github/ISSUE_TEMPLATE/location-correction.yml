@@ -1,0 +1,58 @@
+name: 地点纠错
+description: 报告坐标、时间码、现场说明或链接有误
+title: "[地点纠错] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢帮忙核对。请尽量给可以独立验证的证据（街景链接、官方页面、场地照片）。
+        只有“看起来像”的线索会先按候选处理，不会直接改成已确认。
+  - type: input
+    id: work
+    attributes:
+      label: 相关作品
+      placeholder: 例如 Kids / リボン / 声
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: 地点名称或页面里的地点 ID
+      placeholder: 例如 ES21 渋谷駅ハチ公口自転車駐車場
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 问题类型
+      options:
+        - 坐标不对或位置偏差
+        - 时间码不准
+        - 现场说明有误
+        - 进入规则有变
+        - 链接失效
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: 现在网页上写的是什么
+      placeholder: 复制当前文字或说明哪一项不对
+    validations:
+      required: true
+  - type: textarea
+    id: suggested
+    attributes:
+      label: 建议改成什么
+      placeholder: 写清建议的坐标、文字或链接
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据链接
+      description: Google 街景、官方页面、场地公开照片等，至少一个
+      placeholder: https://
+    validations:
+      required: true
