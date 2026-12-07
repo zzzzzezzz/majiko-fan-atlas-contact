@@ -1,0 +1,47 @@
+name: 权利与移除请求
+description: 权利人、场地运营方或当事人要求更正署名、补充来源或移除内容
+title: "[权利请求] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本项目是非官方粉丝资料站，不提供完整 MV、音乐文件或下载，只做地点识别与时间码对照。
+        收到明确请求后会优先处理。涉及未成年人、私人住宅或安全隐患的内容会先下架再核对。
+  - type: input
+    id: who
+    attributes:
+      label: 你的身份或所代表的机构
+      placeholder: 权利人 / 场地运营方 / 当事人或其代理人
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: 涉及的页面或内容
+      placeholder: 链接或地点名称
+    validations:
+      required: true
+  - type: dropdown
+    id: action
+    attributes:
+      label: 希望的处理
+      options:
+        - 移除内容
+        - 更正署名
+        - 补充来源
+        - 修改描述
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 说明
+      placeholder: 请写清要求与依据
+    validations:
+      required: true
+  - type: textarea
+    id: contact
+    attributes:
+      label: 联系方式（可留空，会通过本 issue 回复）
+      placeholder: 邮箱或其他方式
